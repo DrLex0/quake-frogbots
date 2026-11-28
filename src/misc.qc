@@ -7,7 +7,7 @@
 	Copyright (C) 1997-1999 Robert 'Frog' Field
 	Copyright (C) 1998-2000 Matt 'asdf' McChesney
 	Copyright (C) 2000-2007 ParboiL
-	Modifications by DrLex 2025
+	Modifications by DrLex 2025-2026
 */
 
 #include "settings.h"
@@ -371,15 +371,16 @@ This is just a solid wall if not inhibitted
 */
 void() func_wall =
 {
-	if (self.targetname)
-		remove_self();
-	else
-	{
-		self.angles = '0 0 0';
-		self.movetype = MOVETYPE_PUSH;	// so it doesn't get pushed by anything
-		self.solid = SOLID_BSP;
-		setmodel (self, self.model);
-	}
+/* DrLex 2026-11: dropped former logic: if(self.targetname) {remove_self();}
+ * Original QW progs code did not have this; adding it prevents a func_wall in e2m4
+ * from appearing, crippling the map. Omitting it also seals the nightmare zone
+ * exit in 'start', a side effect of shareware/registered logic being skipped, but
+ * this is actually desirable.
+ * Special treatment may be needed if dropping this causes weirdness elsewhere. */
+	self.angles = '0 0 0';
+	self.movetype = MOVETYPE_PUSH;	// so it doesn't get pushed by anything
+	self.solid = SOLID_BSP;
+	setmodel (self, self.model);
 };
 
 /*QUAKED func_illusionary (0 .5 .8) ?
