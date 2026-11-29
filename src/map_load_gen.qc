@@ -84,6 +84,7 @@
 #include "maps/trinca/map_egyptele.qc"
 #include "maps/trinca/map_end.qc"
 #include "maps/trinca/map_eodm3.qc"
+#include "maps/trinca/map_exdm2.qc"
 #include "maps/trinca/map_exdm3.qc"
 #include "maps/trinca/map_exdm4.qc"
 #include "maps/trinca/map_filthy.qc"
@@ -159,30 +160,30 @@ void() SprintMaps =
 	sprint_fb(self, 2, "       efdm5       efdm6       efdm7\n");
 	sprint_fb(self, 2, "       efdm8       efdm9    egyptele\n");
 	sprint_fb(self, 2, "         end       endif       eodm3\n");
-	sprint_fb(self, 2, "       exdm3       exdm4      filthy\n");
-	sprint_fb(self, 2, "        four    frobodm1    frobodm2\n");
-	sprint_fb(self, 2, "    frobodm5    genocide        halo\n");
-	sprint_fb(self, 2, "      hohoho     hohoho2     imp1dm6\n");
-	sprint_fb(self, 2, "    insomnia        jvx1      kjdm12\n");
-	sprint_fb(self, 2, "      kjdm13      lilith     misdm10\n");
-	sprint_fb(self, 2, "    misdm11a    misdm11b    misdm11c\n");
-	sprint_fb(self, 2, "     misdm12     misdm13      misdm6\n");
-	sprint_fb(self, 2, "      misdm8      misdm9     monsoon\n");
-	sprint_fb(self, 2, "      naked6    naked7b2       north\n");
-	sprint_fb(self, 2, "        nova     oktest1         p3a\n");
-	sprint_fb(self, 2, "      panzer       pkeg1       pkeg2\n");
-	sprint_fb(self, 2, "     povdmm4     pro-dm4      prodm4\n");
-	sprint_fb(self, 2, "     q3dm6qw     qtourn2       rwild\n");
-	sprint_fb(self, 2, "     schloss     shadows       shady\n");
-	sprint_fb(self, 2, "     shifter       shine       skull\n");
-	sprint_fb(self, 2, "     spinev2       start    strmland\n");
-	sprint_fb(self, 2, "         thf         tox      tridm1\n");
-	sprint_fb(self, 2, "      tridm2      tridm3     trindm1\n");
-	sprint_fb(self, 2, "     trindm2     trindm3      ukpak2\n");
-	sprint_fb(self, 2, "      ultrav    utressor        zite\n");
-	sprint_fb(self, 2, "      ztndm1      ztndm2      ztndm3\n");
-	sprint_fb(self, 2, " ztndm3frost      ztndm4      ztndm5\n");
-	sprint_fb(self, 2, "      ztndm6\n");
+	sprint_fb(self, 2, "       exdm2       exdm3       exdm4\n");
+	sprint_fb(self, 2, "      filthy        four    frobodm1\n");
+	sprint_fb(self, 2, "    frobodm2    frobodm5    genocide\n");
+	sprint_fb(self, 2, "        halo      hohoho     hohoho2\n");
+	sprint_fb(self, 2, "     imp1dm6    insomnia        jvx1\n");
+	sprint_fb(self, 2, "      kjdm12      kjdm13      lilith\n");
+	sprint_fb(self, 2, "     misdm10    misdm11a    misdm11b\n");
+	sprint_fb(self, 2, "    misdm11c     misdm12     misdm13\n");
+	sprint_fb(self, 2, "      misdm6      misdm8      misdm9\n");
+	sprint_fb(self, 2, "     monsoon      naked6    naked7b2\n");
+	sprint_fb(self, 2, "       north        nova     oktest1\n");
+	sprint_fb(self, 2, "         p3a      panzer       pkeg1\n");
+	sprint_fb(self, 2, "       pkeg2     povdmm4     pro-dm4\n");
+	sprint_fb(self, 2, "      prodm4     q3dm6qw     qtourn2\n");
+	sprint_fb(self, 2, "       rwild     schloss     shadows\n");
+	sprint_fb(self, 2, "       shady     shifter       shine\n");
+	sprint_fb(self, 2, "       skull     spinev2       start\n");
+	sprint_fb(self, 2, "    strmland         thf         tox\n");
+	sprint_fb(self, 2, "      tridm1      tridm2      tridm3\n");
+	sprint_fb(self, 2, "     trindm1     trindm2     trindm3\n");
+	sprint_fb(self, 2, "      ukpak2      ultrav    utressor\n");
+	sprint_fb(self, 2, "        zite      ztndm1      ztndm2\n");
+	sprint_fb(self, 2, "      ztndm3 ztndm3frost      ztndm4\n");
+	sprint_fb(self, 2, "      ztndm5      ztndm6\n");
 };
 
 float() LoadWaypoints =
@@ -605,6 +606,11 @@ float() LoadWaypoints =
 	if (mapname == "eodm3")
 	{
 		map_eodm3();
+		return TRUE;
+	}
+	if (mapname == "exdm2")
+	{
+		map_exdm2();
 		return TRUE;
 	}
 	if (mapname == "exdm3")
@@ -1070,6 +1076,8 @@ string(string mname) MapHasWaypoints =
 		return "end";
 	if (mname == "eodm3")
 		return "eodm3";
+	if (mname == "exdm2")
+		return "exdm2";
 	if (mname == "exdm3")
 		return "exdm3";
 	if (mname == "exdm4")
