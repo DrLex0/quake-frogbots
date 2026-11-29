@@ -21,8 +21,8 @@
 
 #include "settings.h"
 
-string FROGBOT_VERSION_STRING = "2.0b2";
-string FROGBOT_VERSION_FANCY = "\s\2.\0b\2";
+string FROGBOT_VERSION_STRING = "2.0b5";
+string FROGBOT_VERSION_FANCY = "\s\2.\0b\5";
 
 void() SightMarker;
 void() PlayerBreak;
