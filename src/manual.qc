@@ -2691,6 +2691,17 @@ void() DropAQuad =
 	item.velocity = '0 0 0';
 };
 
+// Make the player light up to see better in dark spots
+void() FlashLight =
+{
+	if (self.effects & EF_DIMLIGHT)
+		self.effects = self.aiment.effects = self.effects & NOT_EF_DIMLIGHT;
+	else
+		self.effects = self.aiment.effects = self.effects | EF_DIMLIGHT;
+	msg_entity = self;
+	sound (CHAN_BODY, "buttons/switch02.wav", 0.5, ATTN_NORM);
+}
+
 // Impulses have changed compared to the old waypoint tool distributed by Mick,
 // and several new ones have been added.
 void() ManualImpulseCommands =
@@ -2768,6 +2779,8 @@ void() ManualImpulseCommands =
 		ToggleWaypointRJ();
 	else if (impulse_ == 194)  // currently no key
 		DropAQuad();
+	else if (impulse_ == 195)  // F6
+		FlashLight();
 };
 
 #endif

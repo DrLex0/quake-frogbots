@@ -206,7 +206,7 @@ A marker will be _touched_ when the bot comes sufficiently near it, and even if 
 Markers have an _index:_ the index for `m123` is 123. The lowest indices are used by map entities, followed by custom added markers. (In previous editions of the Frogbot, indices for custom markers could change when loading existing waypoints and then saving them, even when making no changes at all. The v2 waypoint tool has a deterministic way of saving waypoint data and will not only preserve existing indices, it also saves waypoint code in a standard ordering to make it much easier to track changes. When importing waypoints from an older version, data will be reordered, but indices will stay the same.)
 
 
-## Key bindings
+## Key bindings/impulses
 
 These are the bindings provided by the `autoexec.cfg`. Of course you are free to modify them. Unless your memory is flawless, you will want to print out this list, or have it on a second monitor while running the waypoint tool.
 ```
@@ -250,8 +250,10 @@ F3              ?       50      DISABLE DAMAGE FLASH
 F4              ?       123     TOGGLE FROGBOT -- CAUTION!
                                 Read Advanced section first!
 F5              -       -       CONDUMP COMMAND (dump console to file)
+F6              -       195     FLASHLIGHT (helps in dark areas)
 MOUSE3          -       -       FIRE
 none            -       193     TOGGLE ROCKET JUMPING
+none            -       194     SPAWN A QUAD (useful to test unreachable)
 
 PATH MODES
 (label - new in v2? - mode)
@@ -512,6 +514,8 @@ Maps often feature lifts that require a **button press.** This is a bit more com
 The image shows optional extra paths in dotted lines: you may want to allow the bot to jump down the ‘elevator shaft’ by making the path between platform and destination 2-way, and provide an extra 1-way path from the platform to outside.
 
 Some lifts rely on a `trigger_multiple` instead of a button, all the above applies as well in this case—just treat the trigger marker as the button.
+
+Apply _slow mode_ to the path(s) exiting the lift when it is important for the bot to properly center itself on the platform. For instance, if there is a risk that the bot bumps into nearby obstacles while going up a narrow lift.
 
 _Multi-floor_ elevators are possible when providing paths from the platform to multiple markers, although whether the bot will actually be able to get off at intermediate floors, may depend on map design. See the `oktest` map for an example of a multi-floor elevator (the bot will jump off half-way through if it wants the mega-health).
 

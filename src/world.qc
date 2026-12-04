@@ -134,6 +134,9 @@ void() worldspawn =
 
 	precache_sound ("misc/water1.wav");			// swimming
 	precache_sound ("misc/water2.wav");			// swimming
+#ifdef MANUAL
+	precache_sound ("buttons/switch02.wav");		// flashlight
+#endif
 	precache_sound ("buttons/switch04.wav");		// countdown
 
 // Invulnerability sounds

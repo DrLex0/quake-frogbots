@@ -504,11 +504,12 @@ float() WaitOnLift =
 			self.state = self.state - HELP_TEAMMATE;
 	}
 
-	// check if fully on lift - if not then continue moving to its center
+	// check if fully on lift - if not, or if path is slow, then continue moving to its center.
 	if (self.absmin_x >= touch_marker_.absmin_x)
 	if (self.absmax_x <= touch_marker_.absmax_x)
 	if (self.absmin_y >= touch_marker_.absmin_y)
 	if (self.absmax_y <= touch_marker_.absmax_y)
+	if (! (new_path_state & SLOW_DOWN))
 	{
 #ifdef DEBUG_LIFT
 		dprint("Bot on LIFT; Lm", ftos(linked_marker_.index), " state=", ftos(touch_marker_.state), "\n");
@@ -526,6 +527,20 @@ float() WaitOnLift =
 		dir_move_ = normalize(tmp_vec);
 		NewArrowForDirMove();
 	}
+	else
+		self.arrow = 0;
+
+	// Regular SLOW_DOWN will only be applied after the lift marker touch is finalised.
+	// Already apply it here to avoid overshoot while aiming for the center.
+	if (new_path_state & SLOW_DOWN)
+	if (vlen(tmp_vec) < 80)
+	{
+		if (self.waterlevel > 1)
+			self.precise_speed = slow_waterspeed;
+		else
+			self.precise_speed = slow_landspeed1;
+	}
+
 	return TRUE;
 };
 
