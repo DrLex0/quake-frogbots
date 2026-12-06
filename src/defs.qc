@@ -1584,6 +1584,8 @@ float P_time;
 
 // description of path
 .float D0, D1, D2, D3, D4, D5, D6, D7;
+// aggregated modes across all paths
+.float D_any;
 
 float m_D;
 

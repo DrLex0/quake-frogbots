@@ -530,17 +530,6 @@ float() WaitOnLift =
 	else
 		self.arrow = 0;
 
-	// Regular SLOW_DOWN will only be applied after the lift marker touch is finalised.
-	// Already apply it here to avoid overshoot while aiming for the center.
-	if (new_path_state & SLOW_DOWN)
-	if (vlen(tmp_vec) < 80)
-	{
-		if (self.waterlevel > 1)
-			self.precise_speed = slow_waterspeed;
-		else
-			self.precise_speed = slow_landspeed1;
-	}
-
 	return TRUE;
 };
 

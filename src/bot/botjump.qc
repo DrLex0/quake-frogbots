@@ -762,6 +762,44 @@ float() TrainJump =
 	return TRUE;
 };
 
+/*
+============
+ApplySlowPath
+
+Slow down when near target_m; use XY distance if only2D, otherwise full 3D.
+Can be applied multiple times, lowest speed is kept.
+============
+*/
+void(entity target_m, float only2D) ApplySlowPath =
+{
+	tmp_vec = target_m.absmin + target_m.view_ofs - origin_;
+	if (only2D)
+		tmp_vec_z = 0;
+	local float m_dist = vlen(tmp_vec);
+	local float new_speed = 0;
+
+	if (self.waterlevel > 1)
+	{
+		if (m_dist < 80)
+			new_speed = slow_waterspeed;
+	}
+	else if (m_dist < 80)
+		new_speed = slow_landspeed1;
+	else if (m_dist < 140)
+	{
+		new_speed = slow_landspeed2;
+	}
+
+	if (! new_speed)
+		return;
+	if (! self.precise_speed)
+		self.precise_speed = new_speed;
+	else if (new_speed < self.precise_speed)
+	{
+		self.precise_speed = new_speed;
+	}
+}
+
 // Accurate jumps and/or slow moves  -- DrLex
 void() SpecialAccurateMoves =
 {
@@ -775,12 +813,19 @@ void() SpecialAccurateMoves =
 
 	if (! self.path_from_marker)
 		return;
+	// A lift can be given a slow outgoing path, to prevent the bot from
+	// overshooting it and falling off or hitting ceilings.
+	// To ensure this works for tiny platforms like in e2m3, already apply
+	// slow-down while approaching any platform having at least 1 slow path.
+	if (linked_marker_.classname == "door")
+	if (linked_marker_.D_any & SLOW_DOWN)
+		ApplySlowPath (linked_marker_, TRUE);
+	// Only special move applicable under water is slow path.
+	// Use 3D distance, unless we're on a platform.
 	if (self.waterlevel > 1)
 	{
-		// only special move applicable under water is slow path
 		if (self.path_state & SLOW_DOWN)
-		if (vlen(origin_ - (self.path_from_marker.absmin + self.path_from_marker.view_ofs)) < 80)
-			self.precise_speed = slow_waterspeed;
+			ApplySlowPath (self.path_from_marker, (self.path_from_marker.classname == "door"));
 		return;
 	}
 	if (NarrowPathLogic())
@@ -812,23 +857,11 @@ void() SpecialAccurateMoves =
 		}
 		return;
 	}
-	local vector v_touch = self.path_from_marker.absmin + self.path_from_marker.view_ofs - origin_;
-	local float z_touch = v_touch_z;
-	v_touch_z = 0;
-	local float touch_dist = vlen(v_touch);
+	if (self.path_state & SLOW_DOWN)
+		ApplySlowPath(self.path_from_marker, TRUE);
 
 	// right_direction() sets the ideal direction vector dir_move_,
 	// NewArrowForDirMove() will try to better match this direction
-	if (self.path_state & SLOW_DOWN)
-	{
-		// slow down near path start
-		if (touch_dist < 80)
-			self.precise_speed = slow_landspeed1;
-		else if (touch_dist < 140)
-		{
-			self.precise_speed = slow_landspeed2;
-		}
-	}
 	if (!right_direction(20 + 20 * self.bot_inaccuracy))
 	{
 		if (time > self.arrow_time2)
@@ -839,6 +872,10 @@ void() SpecialAccurateMoves =
 		NewArrowForDirMove();
 	if (!(self.path_state & PRECISE_JUMP))
 		return;
+
+	local vector v_touch = self.path_from_marker.absmin + self.path_from_marker.view_ofs - origin_;
+	local float z_touch = v_touch_z;
+	v_touch_z = 0;
 
 	if (z_touch > 48)  // Bot likely missed jump and fell off a ledge; abort the whole thing
 	{
@@ -862,7 +899,7 @@ void() SpecialAccurateMoves =
 		if (PredictNoDrop(predict_time))
 			return;
 	}
-	else if (touch_dist > 40)  // Only jump when close enough...
+	else if (vlen(v_touch) > 40)  // Only jump when close enough...
 	{
 		if (! (self.path_state & SLOW_DOWN))
 		if (normalize(self.velocity) * normalize(v_touch) < -0.5)

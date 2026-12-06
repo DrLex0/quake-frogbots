@@ -168,6 +168,9 @@ void() Calc_G_time_1 =
 		m_pos = m.absmin + m.view_ofs;
 		m.touch_marker = m;
 
+		// aggregate modes of all paths
+		m.D_any = m.D0 | m.D1 | m.D2 | m.D3 | m.D4 | m.D5 | m.D6 | m.D7;
+
 		if (m.T & T_JUMP_HINT) m.T = m.T | T_NOTOUCH;
 		if (m.T & T_FORCESLIME) m.T = m.T | T_BIOHZD;
 		if (m.T & T_WANTSUIT) m.want_suit = "y";
@@ -408,8 +411,7 @@ float() TravelTime =
 	 * hence always prepare for it. */
 	if (m_D & SLOW_PRECISE_NARROW)
 		m_D = m_D | ACCURATE_PATH;
-	else if(SLOW_PRECISE_NARROW &
-		(m_P.D0 | m_P.D1 | m_P.D2 | m_P.D3 | m_P.D4 | m_P.D5 | m_P.D6 | m_P.D7))
+	else if(m_P.D_any & SLOW_PRECISE_NARROW)
 		m_D = m_D | ACCURATE_PATH;
 
 	return TRUE;

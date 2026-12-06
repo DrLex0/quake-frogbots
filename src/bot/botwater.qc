@@ -438,14 +438,6 @@ void() FrogWaterMove =
 	if (SwimAwayFromWall())
 		return;
 
-	if (touch_marker_)
-	if (touch_marker_.classname == "trigger_teleport")
-	if (self.linked_marker.classname == "info_teleport_destination")
-	{
-		VelocityForArrow();
-		return;
-	}
-
 	// Turn the bot into a sonar-equipped submarine.
 	// And of course implement this as if it still needs to run on a Pentium II.
 	// Maybe some random errors should be added on lower skill levels, this may
